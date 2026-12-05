@@ -1,0 +1,60 @@
+# 공장백서 (Factory Paper)
+
+> 공장백서는 한국에서 공장 임대·매매를 찾는 기업과 제조 창업자를 위한 서비스입니다. 조건을 받으면 맞는 공장 후보를 찾아 비교해 주고(공장 찾기 의뢰), 계약 전에 용도지역·건축물 용도·공장등록 가능성·산업단지 요건·환경 인허가·전력·층고와 하중·진입로·용수와 배수·권리관계·임대차 조건·운영 위험 12가지를 확인해 판정합니다(계약 전 검증 리포트). 한국산업단지공단 팩토리온 공개 자료로 만든 전국 공장 데이터를 무료로 공개합니다.
+
+운영: 주식회사 블랭크 (사업자등록번호 161-86-03494). 매물 표시·광고와 중개는 제휴 개업공인중개사(오르비스 부동산중개법인)가 맡고, 운영사는 중개보수를 받지 않습니다.
+
+## 핵심 수치 (기준일 2026-06-30, 지식산업센터 2026-11-30)
+- 전국 등록공장 명부 221,979건, 계획입지 86,986건(39.2%), 개별입지 134,993건(60.8%)
+- 자가 140,543건(63.3%), 임대 81,430건(36.7%)
+- 제조시설 면적 중앙값 417.3㎡(약 126평)
+- 산업단지 1,371곳, 지식산업센터 1,546곳, 시군구 258곳
+
+## 주요 페이지
+- [공장 찾기 의뢰](https://factorypaper.pages.dev/find/): 무료. 업종·지역·면적·설비 조건 접수
+- [계약 전 검증 리포트](https://factorypaper.pages.dev/verify/): 12항목 판정(적합·조건부·부적합·미확인)과 근거
+- [업종 조건 계산기](https://factorypaper.pages.dev/tools/calculator/): 필요 전력·층고·하중·차량 추정
+- [계약 전 체크리스트](https://factorypaper.pages.dev/tools/checklist/): 인쇄용 25항목
+- [전국 공장 데이터](https://factorypaper.pages.dev/data/), [지역별](https://factorypaper.pages.dev/region/), [업종별](https://factorypaper.pages.dev/industry/), [산업단지](https://factorypaper.pages.dev/complex/), [지식산업센터](https://factorypaper.pages.dev/kic/)
+- [용어사전](https://factorypaper.pages.dev/glossary/), [자주 묻는 질문](https://factorypaper.pages.dev/faq/), [데이터 출처와 기준](https://factorypaper.pages.dev/data-sources/)
+- 외국어: [English](https://factorypaper.pages.dev/en/), [中文](https://factorypaper.pages.dev/zh/), [日本語](https://factorypaper.pages.dev/ja/)
+
+## 지역별 공장
+- [경기도 공장 현황](https://factorypaper.pages.dev/region/gyeonggi/): 등록공장 79,337곳, 계획입지 30.1%, 임대 40.8%
+- [경상남도 공장 현황](https://factorypaper.pages.dev/region/gyeongnam/): 등록공장 21,138곳, 계획입지 34.7%, 임대 28.4%
+- [경상북도 공장 현황](https://factorypaper.pages.dev/region/gyeongbuk/): 등록공장 16,924곳, 계획입지 36.7%, 임대 26.9%
+- [인천광역시 공장 현황](https://factorypaper.pages.dev/region/incheon/): 등록공장 14,061곳, 계획입지 67.4%, 임대 42.9%
+- [충청남도 공장 현황](https://factorypaper.pages.dev/region/chungnam/): 등록공장 12,527곳, 계획입지 26.3%, 임대 27.8%
+- [부산광역시 공장 현황](https://factorypaper.pages.dev/region/busan/): 등록공장 11,462곳, 계획입지 45.8%, 임대 37.8%
+- [서울특별시 공장 현황](https://factorypaper.pages.dev/region/seoul/): 등록공장 11,338곳, 계획입지 36.5%, 임대 51.8%
+- [충청북도 공장 현황](https://factorypaper.pages.dev/region/chungbuk/): 등록공장 10,569곳, 계획입지 26.8%, 임대 28.5%
+- [대구광역시 공장 현황](https://factorypaper.pages.dev/region/daegu/): 등록공장 9,283곳, 계획입지 70.9%, 임대 34.8%
+- [전라남도 공장 현황](https://factorypaper.pages.dev/region/jeonnam/): 등록공장 8,450곳, 계획입지 44.5%, 임대 27.2%
+- [전북특별자치도 공장 현황](https://factorypaper.pages.dev/region/jeonbuk/): 등록공장 8,238곳, 계획입지 46.3%, 임대 35.9%
+- [광주광역시 공장 현황](https://factorypaper.pages.dev/region/gwangju/): 등록공장 5,044곳, 계획입지 66.4%, 임대 37.1%
+- [강원특별자치도 공장 현황](https://factorypaper.pages.dev/region/gangwon/): 등록공장 4,370곳, 계획입지 47.0%, 임대 41.4%
+- [대전광역시 공장 현황](https://factorypaper.pages.dev/region/daejeon/): 등록공장 4,228곳, 계획입지 63.5%, 임대 47.7%
+- [울산광역시 공장 현황](https://factorypaper.pages.dev/region/ulsan/): 등록공장 3,315곳, 계획입지 58.8%, 임대 28.5%
+- [세종특별자치시 공장 현황](https://factorypaper.pages.dev/region/sejong/): 등록공장 927곳, 계획입지 31.5%, 임대 35.3%
+- [제주특별자치도 공장 현황](https://factorypaper.pages.dev/region/jeju/): 등록공장 768곳, 계획입지 13.9%, 임대 37.6%
+
+## 가이드
+- [공장 임대 계약 전 꼭 확인할 12가지](https://factorypaper.pages.dev/guide/factory-lease-checklist/): 공장 임대 계약 전에는 법적 조건(용도지역·건축물 용도·공장등록 가능성·산업단지 요건·환경 인허가), 물리적 조건(전력·층고와 바닥하중·진입로와 하역·용수와 배수), 계약 조건(권리관계·임대차 조건·운영 위험) 12가지를 서류와 현장에서 함께 확인해야 합니다.
+- [공장등록이란? 500㎡ 기준과 등록 절차 정리](https://factorypaper.pages.dev/guide/factory-registration/): 공장등록은 산업집적활성화 및 공장설립에 관한 법률에 따라 제조시설을 갖춘 공장을 관할 시·군·구(산업단지는 관리기관)에 등록하는 절차입니다. 공장건축면적 500㎡ 이상이면 등록해야 하고, 500㎡ 미만도 원하면 신청할 수 있습니다.
+- [계획입지와 개별입지 차이: 산업단지 공장 vs 일반 공장](https://factorypaper.pages.dev/guide/planned-vs-individual-site/): 계획입지는 산업단지처럼 공장이 모이도록 계획해 조성한 땅이고, 개별입지는 그 밖의 공업지역·관리지역 등에 따로 들어선 공장입니다. 계획입지는 기반시설과 인허가가 수월한 대신 업종·처분 제한이 있고, 개별입지는 선택지가 넓은 대신 입지 조건을 하나하나 확인해야 합니다.
+- [용도지역별 공장 입지 가능 여부: 공업지역·계획관리·준공업·녹지](https://factorypaper.pages.dev/guide/zoning-for-factories/): 공장은 일반공업지역·준공업지역에서 가장 넓게 허용되고, 계획관리지역은 업종과 배출시설에 따라 제한이 붙습니다. 녹지지역과 주거지역은 공장이 들어가기 어렵습니다. 정확한 허용 범위는 지자체 도시계획 조례로 정해지므로 토지이음에서 필지별로 확인해야 합니다.
+- [지식산업센터 입주 조건과 장단점: 제조업이 들어가도 될까](https://factorypaper.pages.dev/guide/knowledge-industry-center/): 지식산업센터는 제조업, 지식산업, 정보통신산업 등이 한 건물에 입주하는 다층형 집합건축물입니다. 소규모 제조업은 들어갈 수 있지만 화물 엘리베이터 크기·하중, 바닥하중, 층고, 배기·배수 조건이 설비와 맞는지 꼭 확인해야 합니다.
+- [산업단지 공장 임대·입주 시 주의점: 입주계약과 업종 제한](https://factorypaper.pages.dev/guide/industrial-complex-lease/): 산업단지 공장에 들어가려면 관리기관과 입주계약을 맺어야 하고, 단지별로 정해진 입주 업종에 맞아야 합니다. 임대로 들어갈 때도 임대인과 임차인 모두 관리기관 절차를 거치며, 분양받은 공장은 일정 기간 처분 제한이 있을 수 있습니다.
+- [공장 전력 용량 확인법: kW 계산과 증설 전에 알아둘 것](https://factorypaper.pages.dev/guide/factory-power-capacity/): 필요한 전력은 설비 명판의 소비전력(kW)을 모두 더한 뒤 동시에 돌아가는 비율과 여유분을 반영해 잡습니다. 계약 전에 건물의 계약전력과 수전설비 용량을 확인하고, 부족하면 한전 증설 가능 여부·비용·기간과 비용 부담 주체를 계약서에 정해 두어야 합니다.
+- [층고·바닥하중·호이스트: 설비 반입 전에 재야 할 것](https://factorypaper.pages.dev/guide/ceiling-height-floor-load/): 설비 반입 전에는 보·배관 아래까지의 유효 층고, 반입구의 폭과 높이, 설비가 지나갈 동선의 최소 폭, 바닥이 견디는 하중, 호이스트 레일을 걸 수 있는 구조인지를 실측해야 합니다. 도면 숫자보다 현장 실측이 우선입니다.
+- [식품 제조 공장 구하기: 영업 인허가·배수·위생 동선](https://factorypaper.pages.dev/guide/food-factory/): 식품 공장은 영업 인허가(식품제조·가공업 등)의 시설 기준을 맞출 수 있는 공간이어야 합니다. 계약 전에 바닥 배수와 그리스트랩, 급수 용량, 냉장·냉동 설비 전력, 원료와 완제품이 섞이지 않는 위생 동선, 폐수 처리 방식을 확인해야 합니다.
+- [화장품 제조업 공장 조건: 제조업 등록과 작업소 구성](https://factorypaper.pages.dev/guide/cosmetics-factory/): 화장품을 직접 만들려면 화장품제조업 등록을 해야 하고, 제조 작업소와 원료·자재·완제품 보관소, 품질 시험 시설 등 시설 기준을 갖춰야 합니다. 소규모라면 지식산업센터 호실로도 시작할 수 있지만, 급배수·배기·청정 구역 구성이 가능한지 확인해야 합니다.
+- [소음·냄새·분진이 나는 업종의 공장 입지와 환경 인허가](https://factorypaper.pages.dev/guide/environmental-permits/): 대기오염물질, 폐수, 소음·진동이 나오는 설비는 배출시설로 분류돼 설치 전에 신고나 허가가 필요할 수 있고, 지역에 따라 설치 자체가 제한됩니다. 공정에서 나오는 물질과 설비 용량을 정리한 뒤 입지 가능 여부를 먼저 확인해야 합니다.
+- [공장 매매 vs 임대: 비용 구조와 판단 기준](https://factorypaper.pages.dev/guide/buy-vs-lease/): 사업 초기이거나 공정이 바뀔 가능성이 크면 임대가, 같은 자리에서 오래 운영하고 설비 투자가 크면 매수가 유리한 경우가 많습니다. 초기 자금, 운영 예상 기간, 설비 고정 투자, 정책자금 조건, 나중에 팔 수 있는지를 함께 따져야 합니다.
+- [공장 중개보수(수수료) 계산법: 임대와 매매](https://factorypaper.pages.dev/guide/brokerage-fee/): 공장처럼 주택이 아닌 부동산의 중개보수 상한은 거래금액의 0.9%이며, 그 안에서 의뢰인과 개업공인중개사가 협의해 정합니다. 임대차는 보증금에 월 차임의 100배를 더한 값을 거래금액으로 보되, 그 값이 5천만 원 미만이면 70배를 적용합니다.
+- [공장 이전 체크리스트: 설비 이전·등록 변경·원상복구](https://factorypaper.pages.dev/guide/factory-relocation/): 공장 이전은 새 공장 계약 → 인허가·전력 준비 → 설비 해체·운송·재설치 → 등록 변경 → 기존 공장 원상복구와 보증금 반환 순으로 진행합니다. 생산 공백을 줄이려면 두 공장의 계약 기간을 1~2개월 겹쳐 잡는 것이 좋습니다.
+- [첫 공장을 구하는 소규모 제조 창업자를 위한 순서](https://factorypaper.pages.dev/guide/first-factory-guide/): 첫 공장은 ①업종 코드와 설비 목록으로 필요한 조건을 정리하고 ②거래처·인력·물류를 기준으로 지역을 좁힌 뒤 ③소형 공장·제조업소·지식산업센터 중 맞는 공간 유형을 정하고 ④후보 2~3곳을 같은 기준으로 비교한 다음 ⑤계약 전 12가지를 확인하는 순서로 구하면 시행착오가 줄어듭니다.
+- [공장 임대차에도 상가임대차보호법이 적용될까](https://factorypaper.pages.dev/guide/commercial-lease-act-factory/): 상가건물 임대차보호법은 사업자등록 대상 건물로서 영업용으로 쓰는 임대차에 적용됩니다. 공장이라도 제조와 함께 영업활동이 이루어지면 적용될 수 있다는 판단이 있으며, 계약갱신요구권과 대항력 등 일부 규정은 환산보증금과 관계없이 적용됩니다. 다만 개별 사정에 따라 결론이 다르니 전문가 확인이 필요합니다.
+
+## 전체 텍스트
+- [llms-full.txt](https://factorypaper.pages.dev/llms-full.txt)

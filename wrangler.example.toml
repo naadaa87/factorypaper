@@ -1,0 +1,10 @@
+# 공장백서 — Cloudflare Pages 설정
+# 대시보드에서 연결한 Git 배포에서는 이 파일의 d1 바인딩을 따릅니다. database_id 는 실제 D1 ID 로 바꿔 주세요.
+name = "factorypaper"
+pages_build_output_dir = "public"
+compatibility_date = "2025-09-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "factorypaper-db"
+database_id = "00000000-0000-0000-0000-000000000000"

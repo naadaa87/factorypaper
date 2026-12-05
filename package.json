@@ -1,0 +1,10 @@
+{
+  "name": "factorypaper",
+  "private": true,
+  "type": "module",
+  "description": "공장백서 — Cloudflare Pages + Functions + D1",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "dev": "wrangler pages dev public --d1 DB=factorypaper-db --compatibility-date=2025-09-01"
+  }
+}
