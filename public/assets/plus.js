@@ -206,9 +206,9 @@
         var r = FP.searchRun(q, 8);
         res.innerHTML = (r.length ? '<div class="sgrp">바로가기</div>' + r.map(function (it) { return '<a href="' + it[2] + '"><span>' + E(it[1]) + (it[3] ? ' <small>· ' + E(it[3]).slice(0, 40) + '</small>' : '') + '</span><small>' + FP.kindLabel(it[0]) + '</small></a>'; }).join('') : '') +
           '<div id="sco"></div><a href="/search/?q=' + encodeURIComponent(q) + '"><span>“' + E(q) + '” 전체 결과 보기</span><small>Enter</small></a>' +
-          (r.length ? '' : '<div class="small muted" style="padding:12px 18px">메뉴·지역·업종에서는 찾지 못했어요. 조건을 남기면 담당자가 직접 찾아 드립니다. <a class="link" href="/find/" style="display:inline;padding:0;border:0">공장 찾기 의뢰</a></div>');
+          (r.length ? '' : '<div class="small muted" id="sno" style="padding:12px 18px">메뉴·지역·업종에서는 찾지 못했어요. 조건을 남기면 담당자가 직접 찾아 드립니다. <a class="link" href="/find/" style="display:inline;padding:0;border:0">공장 찾기 의뢰</a></div>');
         FP.nameSearch(q, 6).then(function (j) {
-          if (my !== seq) return; var box = document.getElementById('sco'); if (!box || !j.items.length) return;
+          if (my !== seq) return; var box = document.getElementById('sco'); if (!box || !j.items.length) return; var no = document.getElementById('sno'); if (no) no.remove();
           box.innerHTML = '<div class="sgrp">회사(공장) ' + FP.fmt(j.total) + '곳</div>' + j.items.map(function (x) { return '<a href="' + x.url + '"><span>' + E(x.name) + ' <small>· ' + E(x.where) + '</small></span><small>공장</small></a>'; }).join('');
         });
       });
