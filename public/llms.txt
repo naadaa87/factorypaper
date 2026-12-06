@@ -15,6 +15,10 @@
 - [계약 전 검증 리포트](https://factorypaper.pages.dev/verify/): 12항목 판정(적합·조건부·부적합·미확인)과 근거
 - [업종 조건 계산기](https://factorypaper.pages.dev/tools/calculator/): 필요 전력·층고·하중·차량 추정
 - [계약 전 체크리스트](https://factorypaper.pages.dev/tools/checklist/): 인쇄용 25항목
+- [입지 탐색기](https://factorypaper.pages.dev/explore/): 업종(제조업 분류)별 공장 밀집 시군구 순위와 특화도
+- [지역 비교](https://factorypaper.pages.dev/compare/): 시군구 4곳까지 공장 수·임대 비율·규모 비교
+- [상황별 길잡이](https://factorypaper.pages.dev/start/): 첫 공장·이전·검증·공실 등록 상황별 진행 순서
+- [검증 리포트 예시](https://factorypaper.pages.dev/verify/sample/): 12항목 판정과 근거, 특약 제안 예시(가상 사례)
 - [전국 공장 데이터](https://factorypaper.pages.dev/data/), [지역별](https://factorypaper.pages.dev/region/), [업종별](https://factorypaper.pages.dev/industry/), [산업단지](https://factorypaper.pages.dev/complex/), [지식산업센터](https://factorypaper.pages.dev/kic/)
 - [용어사전](https://factorypaper.pages.dev/glossary/), [자주 묻는 질문](https://factorypaper.pages.dev/faq/), [데이터 출처와 기준](https://factorypaper.pages.dev/data-sources/)
 - 외국어: [English](https://factorypaper.pages.dev/en/), [中文](https://factorypaper.pages.dev/zh/), [日本語](https://factorypaper.pages.dev/ja/)
@@ -55,6 +59,13 @@
 - [공장 이전 체크리스트: 설비 이전·등록 변경·원상복구](https://factorypaper.pages.dev/guide/factory-relocation/): 공장 이전은 새 공장 계약 → 인허가·전력 준비 → 설비 해체·운송·재설치 → 등록 변경 → 기존 공장 원상복구와 보증금 반환 순으로 진행합니다. 생산 공백을 줄이려면 두 공장의 계약 기간을 1~2개월 겹쳐 잡는 것이 좋습니다.
 - [첫 공장을 구하는 소규모 제조 창업자를 위한 순서](https://factorypaper.pages.dev/guide/first-factory-guide/): 첫 공장은 ①업종 코드와 설비 목록으로 필요한 조건을 정리하고 ②거래처·인력·물류를 기준으로 지역을 좁힌 뒤 ③소형 공장·제조업소·지식산업센터 중 맞는 공간 유형을 정하고 ④후보 2~3곳을 같은 기준으로 비교한 다음 ⑤계약 전 12가지를 확인하는 순서로 구하면 시행착오가 줄어듭니다.
 - [공장 임대차에도 상가임대차보호법이 적용될까](https://factorypaper.pages.dev/guide/commercial-lease-act-factory/): 상가건물 임대차보호법은 사업자등록 대상 건물로서 영업용으로 쓰는 임대차에 적용됩니다. 공장이라도 제조와 함께 영업활동이 이루어지면 적용될 수 있다는 판단이 있으며, 계약갱신요구권과 대항력 등 일부 규정은 환산보증금과 관계없이 적용됩니다. 다만 개별 사정에 따라 결론이 다르니 전문가 확인이 필요합니다.
+- [제조업소와 공장의 차이: 500㎡와 배출시설이 가른다](https://factorypaper.pages.dev/guide/manufacturing-shop-vs-factory/): 제조업소는 건축법상 제2종 근린생활시설로, 같은 건축물에서 제조에 쓰는 바닥면적 합계가 500㎡ 미만이고 대기·수질·소음진동 배출시설의 허가나 신고 대상이 아닌 시설(또는 폐수를 전량 위탁처리하는 시설)입니다. 이 기준을 넘으면 건축물 용도가 공장이어야 합니다.
+- [창고를 공장으로 쓸 수 있을까: 용도변경에서 볼 것](https://factorypaper.pages.dev/guide/warehouse-to-factory/): 창고시설에서 제조를 하려면 건축물 용도를 공장(또는 제조업소)으로 바꿔야 합니다. 용도변경은 변경하려는 용도의 건축 기준에 맞아야 하고, 그 땅의 용도지역이 해당 업종의 공장을 허용해야 합니다. 절차와 가능 여부는 관할 건축 부서에 먼저 확인해야 합니다.
+- [공장 답사 30분, 이 순서로 보세요](https://factorypaper.pages.dev/guide/site-visit-30min/): 공장 답사는 바깥(도로·진입·주변) 5분, 반입구와 동선 5분, 내부 실측(유효 높이·바닥·전력) 10분, 배수·환기 5분, 질문 5분 순으로 보면 30분에 핵심을 확인할 수 있습니다. 줄자와 레이저 측정기, 체크리스트를 챙기고 치수가 보이게 사진을 남기세요.
+- [공장 원상복구, 어디까지 해야 할까: 특약 쓰는 법](https://factorypaper.pages.dev/guide/restoration-clause/): 원상복구는 임차인이 빌린 공간을 계약 당시 상태로 되돌려 반환하는 의무입니다. 범위는 계약으로 정할 수 있으므로, 입주 당시 상태를 사진으로 남기고 설비·증설 공사별로 철거할지 두고 갈지를 특약에 적어 두는 것이 분쟁을 줄이는 가장 확실한 방법입니다.
+- [공장 관리비에는 무엇이 들어갈까: 항목과 정산 방식](https://factorypaper.pages.dev/guide/factory-maintenance-fees/): 공장 관리비는 건물마다 항목과 계산 방식이 다릅니다. 계약 전에 전기 기본요금과 사용요금의 분담 방식, 수도·정화조, 공용 부분 유지비, 수선비 부담 범위를 항목별로 확인하고 최근 몇 달 치 실제 청구 내역을 받아 보는 것이 가장 정확합니다.
+- [금속가공 공장 구하기: 전력·바닥·호이스트·절삭유](https://factorypaper.pages.dev/guide/metal-processing-factory/): 금속가공 공장은 설비 전력과 컴프레서를 감당할 삼상 전력, 무거운 설비를 견디는 바닥, 소재와 금형을 옮길 호이스트나 지게차 동선이 핵심입니다. 프레스나 대형 컴프레서는 소음·진동 배출시설에 해당할 수 있어 입지와 신고 여부를 먼저 확인해야 합니다.
+- [플라스틱 사출 공장 조건: 전력·냉각수·금형 교체 동선](https://factorypaper.pages.dev/guide/plastic-injection-factory/): 사출 공장은 사출기 톤수에 맞는 전력과 바닥, 냉각수 배관과 냉각탑 자리, 금형을 올리고 내릴 호이스트와 유효 높이가 핵심입니다. 원료 건조기와 분쇄기에서 나는 소음·분진, 원료와 완제품을 쌓아 둘 공간도 함께 봐야 합니다.
 
 ## 전체 텍스트
 - [llms-full.txt](https://factorypaper.pages.dev/llms-full.txt)

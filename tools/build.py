@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fpsite
 from fpsite import *  # noqa
 from content import GUIDES, FAQ, GLOSSARY, QUIZ
-import pages_core, pages_data, pages_intl
+import pages_core, pages_data, pages_intl, pages_plus, prep_plus
 
 KEEP = {'assets', 'img', 'data'}
 
@@ -156,6 +156,10 @@ Sitemap: {SITE}/sitemap.xml
 - [계약 전 검증 리포트]({SITE}/verify/): 12항목 판정(적합·조건부·부적합·미확인)과 근거
 - [업종 조건 계산기]({SITE}/tools/calculator/): 필요 전력·층고·하중·차량 추정
 - [계약 전 체크리스트]({SITE}/tools/checklist/): 인쇄용 25항목
+- [입지 탐색기]({SITE}/explore/): 업종(제조업 분류)별 공장 밀집 시군구 순위와 특화도
+- [지역 비교]({SITE}/compare/): 시군구 4곳까지 공장 수·임대 비율·규모 비교
+- [상황별 길잡이]({SITE}/start/): 첫 공장·이전·검증·공실 등록 상황별 진행 순서
+- [검증 리포트 예시]({SITE}/verify/sample/): 12항목 판정과 근거, 특약 제안 예시(가상 사례)
 - [전국 공장 데이터]({SITE}/data/), [지역별]({SITE}/region/), [업종별]({SITE}/industry/), [산업단지]({SITE}/complex/), [지식산업센터]({SITE}/kic/)
 - [용어사전]({SITE}/glossary/), [자주 묻는 질문]({SITE}/faq/), [데이터 출처와 기준]({SITE}/data-sources/)
 - 외국어: [English]({SITE}/en/), [中文]({SITE}/zh/), [日本語]({SITE}/ja/)
@@ -240,6 +244,8 @@ def main():
     pages_core.build_core(A, images)
     pages_data.build_data(A, images)
     pages_intl.build_intl(A)
+    pages_plus.build_plus(A)
+    prep_plus.main()
     page_404()
     key = hashlib.sha1((SITE + 'factorypaper-indexnow').encode()).hexdigest()[:32]
     seo_files(A, key)

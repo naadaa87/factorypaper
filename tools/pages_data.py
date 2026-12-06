@@ -421,7 +421,7 @@ def build_data(A, images):
     for t, d, s in GLOSSARY:
         idx.append(['t', t, f'/glossary/#{re.sub(r"\s+", "-", t)}', d[:60], '', 300])
     for n, h, d in [('공장 찾기 의뢰', '/find/', '공장 임대 매매 의뢰'), ('계약 전 검증 리포트', '/verify/', '검증 체크 확인'), ('업종 조건 계산기', '/tools/calculator/', '전력 층고 하중 계산'),
-                    ('계약 전 체크리스트', '/tools/checklist/', '점검표 인쇄'), ('진행 조회', '/track/', '접수번호'), ('공실 등록', '/owners/', '공장주 건물주 중개사'), ('커뮤니티', '/community/', '게시판 질문'), ('랭킹', '/ranking/', '포인트 등급')]:
+                    ('계약 전 체크리스트', '/tools/checklist/', '점검표 인쇄'), ('진행 조회', '/track/', '접수번호'), ('공실 등록', '/owners/', '공장주 건물주 중개사'), ('커뮤니티', '/community/', '게시판 질문'), ('랭킹', '/ranking/', '포인트 등급'), ('입지 탐색기', '/explore/', '업종 지역 순위 특화도 어디'), ('지역 비교', '/compare/', '시군구 비교'), ('상황별 길잡이', '/start/', '처음 시작 진단 순서'), ('검증 리포트 예시', '/verify/sample/', '샘플 결과물'), ('관심 목록', '/saved/', '찜 최근 본')]:
         idx.append(['p', n, h, d, '', 1000])
     with open(os.path.join(PUB, 'data', 'search.json'), 'w', encoding='utf-8') as f:
         json.dump(idx, f, ensure_ascii=False, separators=(',', ':'))

@@ -73,6 +73,16 @@ def build_core(A, images):
     region_tiles = ''.join(f'<a class="tile" href="/region/{r["slug"]}/"><b>{esc(r["short"])}</b><span>{fmt(r["agg"]["n"])}</span></a>' for r in top_regions)
     sgg_tiles = ''.join(f'<a class="tile" href="/region/{s["sido_slug"]}/{s["slug"]}/"><b>{esc(s["sgg"])}</b><span>{fmt(s["n"])}</span></a>' for s in top_sgg)
     code_tiles = ''.join(f'<a class="tile" href="/industry/{c["code"]}/"><b style="font-weight:600;font-size:14px">{esc(c["name"])}</b><span>{fmt(c["agg"]["n"])}</span></a>' for c in top_codes)
+    import math as _m
+    POS = {'인천': (1, 1), '서울': (1, 2), '경기': (1, 3), '강원': (1, 4), '충남': (2, 1), '세종': (2, 2), '충북': (2, 3), '경북': (2, 4),
+           '전북': (3, 1), '대전': (3, 2), '대구': (3, 3), '울산': (3, 4), '전남': (4, 1), '광주': (4, 2), '경남': (4, 3), '부산': (4, 4), '제주': (5, 1)}
+    _lo = _m.log(min(r['agg']['n'] for r in A['regions'])); _hi = _m.log(max(r['agg']['n'] for r in A['regions']))
+    carto = '<div class="carto" role="list" aria-label="시도별 공장 수 지도">'
+    for r in A['regions']:
+        rr, cc = POS[r['short']]
+        o = 0.12 + 0.88 * (_m.log(r['agg']['n']) - _lo) / (_hi - _lo)
+        carto += f'<a role="listitem" class="{"lt" if o < 0.5 else ""}" style="grid-row:{rr};grid-column:{cc};--o:{o:.2f}" href="/region/{r["slug"]}/" title="{esc(r["sido"])} 등록공장 {r["agg"]["n"]:,}곳">{esc(r["short"])}<small>{fmt(r["agg"]["n"])}</small></a>'
+    carto += '</div>'
     home_faq = FAQ[:6]
     body = f'''
 <section class="hero"><div class="wrap hero-grid">
@@ -80,7 +90,7 @@ def build_core(A, images):
 <span class="eyebrow"><i></i>전국 등록공장 {fmt(total)}곳 · 산업단지 {fmt(n_cx)}곳 · 지식산업센터 {fmt(n_kic)}곳</span>
 <h1>공장을 찾을 때도,<br>계약하기 전에도 <em>공장백서</em></h1>
 <p class="lead">조건을 남기면 맞는 공장을 찾아 드리고, 봐 둔 공장은 계약 전에 12가지를 확인해 드립니다. 전국 공장 데이터는 누구나 무료로 볼 수 있습니다.</p>
-<form class="search mt3" data-hero-search role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="지역·업종·산업단지 검색 (예: 화성 금형, 시화)" aria-label="공장 데이터 검색"><button class="btn btn-p" type="submit">검색</button></form>
+<button type="button" class="search mt3 search-btn" data-open-search aria-label="검색 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="ph-t">지역·업종·산업단지·회사명으로 검색</span><span class="btn btn-p">검색</span></button>
 <div class="chips">{''.join(f'<button type="button" class="chip" data-chip-q="{q}">{q}</button>' for q in ['화성시', '금형', '시화', '지식산업센터 성수', '식료품', '김포', '배전반'])}</div>
 </div>
 <div class="hero-cards">
@@ -94,6 +104,24 @@ def build_core(A, images):
 <div class="stat"><b>{fmt(n_cx)}</b><span>산업단지 분양·입주 현황</span></div>
 <div class="stat"><b>{fmt(n_kic)}</b><span>지식산업센터 위치·규모</span></div>
 </div></div></section>
+
+<section id="home-recent" class="sec hide" style="padding:36px 0 0"></section>
+
+<section class="sec" style="padding-bottom:36px"><div class="wrap">
+<div class="sec-hd"><div><span class="kicker">어떤 상황이신가요?</span><h2>상황에 맞는 길부터 안내해 드릴게요</h2></div><a class="link" href="/start/" data-ev="home_start">30초 진단으로 할 일 순서 받기 →</a></div>
+<div class="situ">
+<a href="/start/?s=first" data-ev="situ_first"><div class="e">🌱</div><h3>첫 공장을 구해요</h3><p>무엇부터 정해야 할지 모르겠다면. 업종 조건 정리부터 순서대로 안내합니다.</p><span class="go">길잡이 보기 →</span></a>
+<a href="/start/?s=move" data-ev="situ_move"><div class="e">🚚</div><h3>이전·확장을 준비해요</h3><p>지금 공장의 불편을 기준으로 지역과 조건을 다시 잡아 드립니다.</p><span class="go">길잡이 보기 →</span></a>
+<a href="/verify/" data-ev="situ_verify"><div class="e">🔎</div><h3>봐 둔 공장이 있어요</h3><p>계약 전에 12가지를 확인합니다. 어떤 결과물인지 예시부터 보세요.</p><span class="go">검증 알아보기 →</span></a>
+<a href="/owners/" data-ev="situ_owner"><div class="e">🏭</div><h3>공장을 내놓고 싶어요</h3><p>공실 정보를 남기면 조건이 맞는 의뢰와 연결합니다.</p><span class="go">공실 등록 →</span></a>
+</div>
+<div class="tools mt3">
+<a class="tool" href="/explore/" data-ev="tool_explore"><span class="ic">🧭</span><div><h3>입지 탐색기</h3><p>내 업종 공장이 모인 지역 순위</p></div></a>
+<a class="tool" href="/compare/" data-ev="tool_compare"><span class="ic">⚖️</span><div><h3>지역 비교</h3><p>시군구 4곳까지 나란히</p></div></a>
+<a class="tool" href="/tools/calculator/" data-ev="tool_calc"><span class="ic">🧮</span><div><h3>업종 조건 계산기</h3><p>필요 전력·층고·하중</p></div></a>
+<a class="tool" href="/tools/checklist/" data-ev="tool_check"><span class="ic">📋</span><div><h3>계약 전 체크리스트</h3><p>답사 때 쓰는 25항목</p></div></a>
+</div>
+</div></section>
 
 <section class="sec"><div class="wrap">
 <div class="sec-hd"><div><span class="kicker">WHY 공장백서</span><h2>매물 목록보다 먼저 필요한 건 확인입니다</h2></div></div>
@@ -120,8 +148,9 @@ def build_core(A, images):
 
 <section class="sec sec-alt"><div class="wrap">
 <div class="sec-hd"><div><span class="kicker">공장 데이터</span><h2>지역별로 보는 전국 공장</h2><p>시도를 누르면 시군구별 공장 수, 많은 업종, 산업단지와 지식산업센터가 나옵니다.</p></div><a class="link" href="/region/">전체 지역 →</a></div>
-<div class="tiles">{region_tiles}</div>
-<h3 class="mt4">공장이 많은 시군구</h3><div class="tiles">{sgg_tiles}</div>
+<div class="grid g2" style="align-items:start"><div>{carto}<p class="xs muted mt1">색이 진할수록 등록공장이 많은 지역입니다.</p></div>
+<div><h3>공장이 많은 시군구</h3><div class="tiles" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">{sgg_tiles}</div>
+<p class="mt2"><a class="btn btn-l btn-sm" href="/explore/">업종으로 지역 찾기</a> <a class="btn btn-l btn-sm" href="/compare/">지역 비교하기</a></p></div></div>
 <h3 class="mt4">공장이 많은 업종</h3><div class="tiles">{code_tiles}</div>
 </div></section>
 

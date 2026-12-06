@@ -77,7 +77,7 @@ async function kpi(DB, days) {
 async function traffic(DB, days) {
   const r = range(days);
   const q = (sql) => DB.prepare(sql).bind(r.start, r.end).all().then((x) => x.results);
-  const [pages, kinds, refs, hosts, kws, devices, langs, entries, clicks, searches, contacts, calcs] = await Promise.all([
+  const [pages, kinds, refs, hosts, kws, devices, langs, entries, clicks, searches, contacts, calcs, features] = await Promise.all([
     q(`SELECT path, COUNT(*) AS pv, COUNT(DISTINCT vid) AS visitors, ROUND(AVG(CASE WHEN dwell_ms > 0 THEN dwell_ms END) / 1000.0, 1) AS dwell FROM pv WHERE day BETWEEN ? AND ? GROUP BY path ORDER BY pv DESC LIMIT 40`),
     q(`SELECT kind, COUNT(*) AS pv, COUNT(DISTINCT vid) AS visitors FROM pv WHERE day BETWEEN ? AND ? GROUP BY kind ORDER BY pv DESC`),
     q(`SELECT ref_type, COUNT(DISTINCT sid) AS sessions FROM pv WHERE day BETWEEN ? AND ? AND entry = 1 GROUP BY ref_type ORDER BY sessions DESC`),
@@ -90,8 +90,9 @@ async function traffic(DB, days) {
     q(`SELECT label, COUNT(*) AS n FROM ev WHERE day BETWEEN ? AND ? AND type = 'search' AND label != '' GROUP BY label ORDER BY n DESC LIMIT 25`),
     q(`SELECT label, COUNT(*) AS n FROM ev WHERE day BETWEEN ? AND ? AND type = 'contact' GROUP BY label`),
     q(`SELECT label, COUNT(*) AS n FROM ev WHERE day BETWEEN ? AND ? AND type = 'calc' GROUP BY label ORDER BY n DESC LIMIT 15`),
+    q(`SELECT type, COUNT(*) AS n, COUNT(DISTINCT sid) AS s FROM ev WHERE day BETWEEN ? AND ? AND type IN ('fav','compare','explore','start','quick','share','fontsize','search','calc','quiz') GROUP BY type ORDER BY n DESC`),
   ]);
-  return { range: r, pages, kinds, refs, hosts, kws, devices, langs, entries, clicks, searches, contacts, calcs };
+  return { range: r, pages, kinds, refs, hosts, kws, devices, langs, entries, clicks, searches, contacts, calcs, features };
 }
 
 function csv(rows) {

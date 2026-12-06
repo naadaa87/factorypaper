@@ -188,9 +188,9 @@
   // ------------------------------------------------------------ boot
   document.addEventListener('DOMContentLoaded', function () {
     refreshMe(false);
-    FP.$$('[data-open-search]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); openSearch(b.getAttribute('data-q') || ''); }); });
+    FP.$$('[data-open-search]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); FP.openSearch(b.getAttribute('data-q') || ''); }); });
     document.addEventListener('keydown', function (e) {
-      if ((e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) || (e.key === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); openSearch(''); }
+      if ((e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) || (e.key === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); FP.openSearch(''); }
     });
     var mb = document.getElementById('menu-btn'), mn = document.getElementById('mnav');
     if (mb && mn) mb.addEventListener('click', function () { var on = mn.classList.toggle('on'); mb.setAttribute('aria-expanded', on ? 'true' : 'false'); });
@@ -199,6 +199,6 @@
     FP.$$('form[data-hero-search]').forEach(function (f) {
       f.addEventListener('submit', function (e) { e.preventDefault(); var q = f.querySelector('input').value.trim(); FP.ev('search', q); location.href = '/search/?q=' + encodeURIComponent(q); });
     });
-    FP.$$('[data-chip-q]').forEach(function (c) { c.addEventListener('click', function () { openSearch(c.getAttribute('data-chip-q')); }); });
+    FP.$$('[data-chip-q]').forEach(function (c) { c.addEventListener('click', function () { FP.openSearch(c.getAttribute('data-chip-q')); }); });
   });
 })();

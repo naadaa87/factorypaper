@@ -55,11 +55,13 @@ LOGO_SVG = ('<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width
 UI = {
     'ko': {
         'nav': [
-            ('공장 찾기', '/find/', [('공장 찾기 의뢰', '/find/', '조건을 남기면 맞는 공장을 찾아 드립니다'), ('공장 데이터 검색', '/data/', '전국 등록공장 22만 곳 지역·업종별 열람'),
-                                   ('산업단지', '/complex/', '전국 1,371개 산업단지 분양·입주 현황'), ('지식산업센터', '/kic/', '전국 1,546개 센터 위치와 규모')]),
-            ('계약 전 검증', '/verify/', [('검증 리포트 신청', '/verify/', '계약 전에 12가지를 확인합니다'), ('계약 전 체크리스트', '/tools/checklist/', '현장에서 바로 쓰는 점검표'),
-                                       ('업종 조건 계산기', '/tools/calculator/', '내 업종에 필요한 공장 조건'), ('진행 조회', '/track/', '접수번호로 진행 상황 확인')]),
-            ('공장 가이드', '/guide/', [('가이드', '/guide/', '공장 임대·등록·인허가 정리'), ('용어사전', '/glossary/', '공장 계약에 나오는 말'),
+            ('공장 찾기', '/find/', [('공장 찾기 의뢰', '/find/', '조건을 남기면 맞는 공장을 찾아 드립니다'), ('입지 탐색기', '/explore/', '업종·지역으로 공장이 모인 곳 찾기'),
+                                   ('지역 비교', '/compare/', '시군구 최대 4곳을 나란히 비교'), ('공장 데이터', '/data/', '전국 등록공장 22만 곳 지역·업종별 열람'),
+                                   ('산업단지', '/complex/', '1,371개 단지 분양률·미분양 필터'), ('지식산업센터', '/kic/', '1,546개 센터 위치·분양 형태')]),
+            ('계약 전 검증', '/verify/', [('검증 리포트 신청', '/verify/', '계약 전에 12가지를 확인합니다'), ('리포트 예시 보기', '/verify/sample/', '어떤 결과물을 받는지 미리 보기'),
+                                       ('계약 전 체크리스트', '/tools/checklist/', '현장에서 바로 쓰는 점검표'), ('업종 조건 계산기', '/tools/calculator/', '내 업종에 필요한 공장 조건'),
+                                       ('진행 조회', '/track/', '접수번호로 진행 상황 확인')]),
+            ('공장 가이드', '/guide/', [('처음 오셨나요?', '/start/', '30초 진단으로 할 일 순서 받기'), ('가이드', '/guide/', '공장 임대·등록·인허가 정리'), ('용어사전', '/glossary/', '공장 계약에 나오는 말'),
                                       ('자주 묻는 질문', '/faq/', '이용과 절차 Q&A'), ('서비스 안내', '/service/', '무료 체크부터 입주 세팅까지')]),
             ('커뮤니티', '/community/', [('전체 게시판', '/community/', '공장 이야기가 모이는 곳'), ('공장 Q&A', '/community/qna/', '묻고 답하고 채택받기'),
                                        ('입주·계약 후기', '/community/review/', '직접 겪은 이야기'), ('오늘의 공장 퀴즈', '/quiz/', '하루 한 문제, 포인트 적립')]),
@@ -141,12 +143,14 @@ def header(lang='ko', active='', alt=None):
             sub = ''.join(f'<a href="{h}">{esc(n)}<span>{esc(d)}</span></a>' for n, h, d in subs)
             nav += f'<li><a href="{href}"{on}>{esc(name)}</a><div class="sub">{sub}</div></li>'
             mnav += f'<div class="g">{esc(name)}</div>' + ''.join(f'<a href="{h}">{esc(n)}</a>' for n, h, d in subs)
+        mnav += '<div class="g">편의 기능</div><a href="/saved/">관심 목록·최근 본 페이지</a><a href="#" data-quick>간편 상담 요청</a><a href="#" data-fs onclick="return false">글자 크게</a>'
         mnav += '<div class="g">계정</div><div id="mnav-me"></div><div class="g">Language</div>' + ''.join(f'<a href="{alt.get(lg, p)}">{n}</a>' for lg, n, p in LANGS)
-        right = (f'<button class="icon-btn" type="button" data-open-search aria-label="검색 (단축키 /)">{search_icon}</button>'
+        right = (f'<button class="hd-search" type="button" data-open-search aria-label="검색 (단축키 /)">{search_icon}<span>지역·업종·회사명 검색</span><kbd>/</kbd></button>'
+                 f'<a class="icon-btn hide-m" href="/saved/" aria-label="관심 목록" title="관심 목록·최근 본 페이지">☆</a>'
                  f'<span class="hide-m">{langsel}</span><span id="hd-me" style="display:flex;gap:8px"></span>'
                  f'<button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="메뉴" aria-expanded="false">{menu_icon}</button>')
         home = '/'
-        brand = f'{LOGO_SVG}<span>{BRAND}</span><small>공장 찾기 · 계약 전 검증</small>'
+        brand = f'{LOGO_SVG}<span>{BRAND}</span>'
     else:
         I = INTL_UI[lang]
         nav = ''.join(f'<li><a href="{h}"{" class=on" if active == h else ""}>{esc(n)}</a></li>' for n, h in I['nav'])
@@ -175,10 +179,10 @@ def footer(lang='ko'):
             'ja': '工場データ出典：韓国産業団地公団 FactoryOn 公開登録情報（2026-06-30時点）。実際の状況と異なる場合があります。'}[lang]
     if lang == 'ko':
         cols = '''
-<div><h4>공장 찾기</h4><ul><li><a href="/find/">공장 찾기 의뢰</a></li><li><a href="/data/">공장 데이터</a></li><li><a href="/region/">지역별 공장</a></li><li><a href="/industry/">업종별 공장</a></li><li><a href="/complex/">산업단지</a></li><li><a href="/kic/">지식산업센터</a></li></ul></div>
-<div><h4>계약 전 검증</h4><ul><li><a href="/verify/">검증 리포트</a></li><li><a href="/tools/checklist/">계약 전 체크리스트</a></li><li><a href="/tools/calculator/">업종 조건 계산기</a></li><li><a href="/track/">진행 조회</a></li><li><a href="/owners/">공장주·중개사</a></li></ul></div>
-<div><h4>배우기</h4><ul><li><a href="/guide/">공장 가이드</a></li><li><a href="/glossary/">용어사전</a></li><li><a href="/faq/">자주 묻는 질문</a></li><li><a href="/community/">커뮤니티</a></li><li><a href="/ranking/">랭킹</a></li></ul></div>
-<div><h4>공장백서</h4><ul><li><a href="/about/">소개</a></li><li><a href="/service/">서비스·요금 원칙</a></li><li><a href="/data-sources/">데이터 출처와 기준</a></li><li><a href="/correction/">정보 정정·삭제 요청</a></li><li><a href="/terms/">이용약관</a></li><li><a href="/privacy/"><b>개인정보처리방침</b></a></li></ul></div>'''
+<div><h4>공장 찾기</h4><ul><li><a href="/find/">공장 찾기 의뢰</a></li><li><a href="/explore/">입지 탐색기</a></li><li><a href="/compare/">지역 비교</a></li><li><a href="/data/">공장 데이터</a></li><li><a href="/region/">지역별 공장</a></li><li><a href="/industry/">업종별 공장</a></li><li><a href="/complex/">산업단지</a></li><li><a href="/kic/">지식산업센터</a></li></ul></div>
+<div><h4>계약 전 검증</h4><ul><li><a href="/verify/">검증 리포트</a></li><li><a href="/verify/sample/">리포트 예시</a></li><li><a href="/tools/checklist/">계약 전 체크리스트</a></li><li><a href="/tools/calculator/">업종 조건 계산기</a></li><li><a href="/track/">진행 조회</a></li><li><a href="/owners/">공장주·중개사</a></li></ul></div>
+<div><h4>배우기</h4><ul><li><a href="/start/">처음 오셨나요?</a></li><li><a href="/guide/">공장 가이드</a></li><li><a href="/glossary/">용어사전</a></li><li><a href="/faq/">자주 묻는 질문</a></li><li><a href="/community/">커뮤니티</a></li><li><a href="/ranking/">랭킹</a></li></ul></div>
+<div><h4>공장백서</h4><ul><li><a href="/about/">소개</a></li><li><a href="/saved/">관심 목록</a></li><li><a href="/service/">서비스·요금 원칙</a></li><li><a href="/data-sources/">데이터 출처와 기준</a></li><li><a href="/correction/">정보 정정·삭제 요청</a></li><li><a href="/terms/">이용약관</a></li><li><a href="/privacy/"><b>개인정보처리방침</b></a></li></ul></div>'''
         biz = (f'<b>{C["name"]}</b> · 대표 {C["ceo"]} · 사업자등록번호 {C["bizno"]}<br>{C["addr"]}<br>'
                f'고객센터 <a href="tel:{C["tel"].replace("-", "")}">{C["tel"]}</a> · <a href="mailto:{C["email"]}">{C["email"]}</a><br>'
                f'공장 매물의 표시·광고와 중개는 개업공인중개사({C["broker"]})가 맡으며, {C["name"]}는 중개보수를 받지 않습니다.<br>{data}<br>{ai}<br>© {datetime.date.today().year} {BRAND}. All rights reserved.')
@@ -193,8 +197,10 @@ def footer(lang='ko'):
     return f'''<footer class="ft"><div class="wrap">
 <div class="ft-grid"><div><a class="logo" href="/">{LOGO_SVG}<span>{BRAND}</span></a><p class="mt2 small">{esc(lead)}</p></div>{cols}</div>
 <div class="biz">{biz}</div>
+{'<p class="mt2 no-print"><button type="button" class="btn btn-l btn-sm" data-fs>글자 크게</button> <button type="button" class="btn btn-l btn-sm" data-quick>간편 상담 요청</button></p>' if lang == 'ko' else ''}
 </div></footer>
 <script src="/assets/app.js?v={VER}" defer></script>
+<script src="/assets/plus.js?v={VER}" defer></script>
 '''
 
 def crumbs_html(crumbs):

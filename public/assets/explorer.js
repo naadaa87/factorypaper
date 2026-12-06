@@ -50,6 +50,12 @@
           return '<h2 class="mt3" style="font-size:20px">' + FP.kindLabel(k) + ' <span class="muted small">' + groups[k].length + '</span></h2><div class="tiles">' + groups[k].slice(0, 40).map(function (it) { return '<a class="tile" href="' + it[2] + '"><b style="font-weight:600;font-size:14.5px">' + FP.esc(it[1]) + '</b><span>' + FP.esc((it[3] || '').slice(0, 26)) + '</span></a>'; }).join('') + '</div>';
         }).join('') : '<div class="box"><p>“' + FP.esc(q) + '”에 맞는 결과가 없습니다.</p><p class="small muted">회사 이름은 지역 페이지의 공장 목록에서 찾을 수 있어요. 시군구 이름으로 먼저 검색해 보세요.</p><a class="btn btn-o" href="/find/">공장 찾기 의뢰</a></div>') : '<p class="muted">검색어를 입력하세요.</p>';
         if (q) FP.ev('search', q);
+        if (q && FP.saveQ) FP.saveQ(q);
+        if (q && FP.nameSearch) FP.nameSearch(q, 60).then(function (j) {
+          if (!j.items.length) return;
+          var none = res.querySelector('.box'); if (none && !r.length) none.remove();
+          res.insertAdjacentHTML('beforeend', '<h2 class="mt3" style="font-size:20px">회사(공장) <span class="muted small">' + FP.fmt(j.total) + '</span></h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>회사명</th><th>지역</th></tr></thead><tbody>' + j.items.map(function (x) { return '<tr><td><a class="link" href="' + x.url + '">' + FP.esc(x.name) + '</a></td><td>' + FP.esc(x.where) + '</td></tr>'; }).join('') + '</tbody></table></div>' + (j.total > j.items.length ? '<p class="small muted mt1">회사명을 더 길게 입력하면 결과가 좁혀집니다.</p>' : ''));
+        });
       });
     }
     f.onsubmit = function (e) { e.preventDefault(); run(); };
