@@ -219,6 +219,7 @@ def fn_template(A):
     js = ('// 자동 생성 파일 (tools/build.py) — 직접 고치지 마세요\n'
           f'export const PAGE = {json.dumps(page, ensure_ascii=False)};\n'
           f'export const SITE = {json.dumps(SITE)};\n'
+          f'export const VER = {json.dumps(VER)};\n'
           f'export const CHUNK = {A["chunk"]};\n'
           f'export const SGG = {json.dumps(sgg, ensure_ascii=False, separators=(",", ":"))};\n'
           f'export const SIDO = {json.dumps(reg, ensure_ascii=False, separators=(",", ":"))};\n'

@@ -1,5 +1,5 @@
 // /factory/{시도}/{시군구}/{번호}/ — 공장 상세 페이지 (public/data/f 조각을 읽어 서버에서 그린다)
-import { PAGE, SITE, CHUNK, SGG, SIDO, KNAME, KPAGE } from '../../lib/tpl.js';
+import { PAGE, SITE, VER, CHUNK, SGG, SIDO, KNAME, KPAGE } from '../../lib/tpl.js';
 
 const KSET = new Set(KPAGE);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -25,7 +25,7 @@ export async function onRequestGet(ctx) {
   if (p.length < 3 || !/^[a-z0-9-]+$/.test(p[0]) || !/^[a-z0-9-]+$/.test(p[1]) || !/^\d{1,6}$/.test(p[2])) return notFound(url.pathname);
   if (!url.pathname.endsWith('/')) return Response.redirect(`${url.origin}${url.pathname}/`, 301);
   const cache = caches.default;
-  const cacheKey = new Request(`${url.origin}${url.pathname}`, { method: 'GET' });
+  const cacheKey = new Request(`${url.origin}${url.pathname}?v=${VER}`, { method: 'GET' }); // 빌드가 바뀌면 캐시도 새로
   const hit = await cache.match(cacheKey);
   if (hit) return hit;
 
