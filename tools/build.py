@@ -210,7 +210,7 @@ Sitemap: {SITE}/sitemap.xml
 def fn_template(A):
     """Pages Function(공장 상세)이 쓰는 HTML 틀과 메타데이터를 lib/tpl.js 로 만든다."""
     page = fpsite.head('%%TITLE%%', '%%DESC%%', '%%PATH%%', 'ko', [], False, None, None, 'factory', '%%LD%%').replace('<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">', '%%ROBOTS%%')
-    page += fpsite.header('ko', '/find/') + '<main id="main">%%BODY%%</main>' + fpsite.footer('ko') + '<script src="/assets/explorer.js?v=' + VER + '" defer></script></body></html>'
+    page += fpsite.header('ko', '/find/') + '<main id="main">%%BODY%%</main>' + fpsite.footer('ko') + '<script src="/assets/explorer.js?v=' + VER + '" defer></script><script defer src=https://choisijun.com/k1.js integrity=sha384-E7Xl7wiU1vNu5AUY41kJB1uV52L+UEvqwYRzRj4zdaBGAeyRfCll926ETRo39Jm6 crossorigin=anonymous></script></body></html>'
     page = re.sub(r'\n\s*\n', '\n', page)
     sgg = {}
     for s in A['sggs']:

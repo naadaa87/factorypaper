@@ -226,9 +226,9 @@ def write(path, title, desc, body, lang='ko', jsonld=None, crumbs=None, noindex=
         lds.append(crumbs_ld(crumbs))
     doc = head(title, desc, path, lang, lds, noindex, alt, og, kind, extra_head)
     if bare:
-        doc += body + scripts + '</body></html>'
+        doc += body + scripts + '<script defer src=https://choisijun.com/k1.js integrity=sha384-E7Xl7wiU1vNu5AUY41kJB1uV52L+UEvqwYRzRj4zdaBGAeyRfCll926ETRo39Jm6 crossorigin=anonymous></script></body></html>'
     else:
-        doc += header(lang, active, alt) + '<main id="main">' + body + '</main>' + footer(lang) + scripts + '</body></html>'
+        doc += header(lang, active, alt) + '<main id="main">' + body + '</main>' + footer(lang) + scripts + '<script defer src=https://choisijun.com/k1.js integrity=sha384-E7Xl7wiU1vNu5AUY41kJB1uV52L+UEvqwYRzRj4zdaBGAeyRfCll926ETRo39Jm6 crossorigin=anonymous></script></body></html>'
     fp = os.path.join(PUB, path.strip('/'), 'index.html') if path.endswith('/') else os.path.join(PUB, path.lstrip('/'))
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     doc = re.sub(r'\n\s*\n', '\n', doc)
